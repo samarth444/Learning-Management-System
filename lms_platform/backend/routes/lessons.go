@@ -16,8 +16,8 @@ import (
 
 var lessonCollection *mongo.Collection
 
-func InitLessonRoutes(r *gin.Engine, db *mongo.Client) {
-	lessonCollection = db.Database("lms").Collection("lessons")
+func InitLessonRoutes(r *gin.Engine, db *mongo.Database) {
+	lessonCollection = db.Collection("lessons")
 
 	// ✅ Use :id instead of :courseId (to avoid conflict with course routes)
 	auth := r.Group("/courses/:id/lessons")

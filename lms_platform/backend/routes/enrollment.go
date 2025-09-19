@@ -18,9 +18,9 @@ var enrollmentCollection *mongo.Collection
 
 //var courseCollection *mongo.Collection // ✅ needed for populating course details
 
-func InitEnrollmentRoutes(r *gin.Engine, db *mongo.Client) {
-	enrollmentCollection = db.Database("lms").Collection("enrollments")
-	courseCollection = db.Database("lms").Collection("courses")
+func InitEnrollmentRoutes(r *gin.Engine, db *mongo.Database) {
+	enrollmentCollection = db.Collection("enrollments")
+	courseCollection = db.Collection("courses")
 
 	auth := r.Group("/")
 	auth.Use(AuthMiddleware())

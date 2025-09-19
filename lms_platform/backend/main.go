@@ -48,8 +48,8 @@ func main() {
 
 	// Other feature modules (use db directly)
 	routes.InitCourseRoutes(r, client)
-	routes.InitEnrollmentRoutes(r, client)
-	routes.InitLessonRoutes(r, client)
+	routes.InitEnrollmentRoutes(r, db)
+	routes.InitLessonRoutes(r, db)
 	routes.InitQuizRoutes(r, db)
 	routes.InitAssignmentRoutes(r, db)
 
