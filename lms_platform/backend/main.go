@@ -40,18 +40,21 @@ func main() {
 	client = initMongo()
 	db := client.Database("lms") // single DB instance used everywhere
 
+	//kafka.InitKafka("localhost:9092") // broker address (inside Docker)
+
 	// Initialize Gin router
 	r := gin.Default()
 
 	// Routes
 	routes.InitAuthRoutes(r, client) // auth needs client to manage users
 
-	// Other feature modules (use db directly)
+	// Feature modules (use db directly)
 	routes.InitCourseRoutes(r, client)
 	routes.InitEnrollmentRoutes(r, db)
 	routes.InitLessonRoutes(r, db)
 	routes.InitQuizRoutes(r, db)
 	routes.InitAssignmentRoutes(r, db)
+	routes.InitGradeRoutes(r, db) // ✅ add grades route here
 
 	// Protected test route
 	r.GET("/protected", routes.AuthMiddleware(), func(c *gin.Context) {
